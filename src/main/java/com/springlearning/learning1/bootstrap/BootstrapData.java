@@ -48,12 +48,6 @@ public class BootstrapData implements CommandLineRunner{
 		Author author2Saved = authorRepository.save(author2);
 		Book book2Saved = bookRepository.save(book2);
 		
-		author1Saved.getBooks().add(book1Saved);
-		author2Saved.getBooks().add(book2Saved);
-		
-		authorRepository.save(author1Saved);
-		authorRepository.save(author2Saved);
-		
 		Publisher publisher1 = new Publisher();
 		publisher1.setPublisherName("publisher1");
 		publisher1.setAddress("p1add1");
@@ -62,6 +56,20 @@ public class BootstrapData implements CommandLineRunner{
 		publisher1.setZip("p1zip1");
 		
 		Publisher publisher1Saved = publisherRepository.save(publisher1);
+		
+		book1Saved.setPublisher(publisher1Saved);
+		book2Saved.setPublisher(publisher1Saved);
+		
+		author1Saved.getBooks().add(book1Saved);
+		author2Saved.getBooks().add(book2Saved);
+		book1Saved.getAuthors().add(author1Saved);
+		book2Saved.getAuthors().add(author2Saved);
+		
+		authorRepository.save(author1Saved);
+		authorRepository.save(author2Saved);
+		
+		bookRepository.save(book1Saved);
+		bookRepository.save(book2Saved);
 		
 		
 		System.out.println("in bootstrap");
